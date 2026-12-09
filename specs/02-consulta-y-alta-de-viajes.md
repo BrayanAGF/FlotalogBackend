@@ -1,6 +1,6 @@
 # SPEC 02 — Consulta y alta de viajes de la empresa del usuario
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-09
 > **Objetivo:** Agregar al backend `GET /api/viajes` (listado paginado de los viajes de la empresa del usuario, con chofer, vehículo y costos) y `POST /api/viajes` (alta de un viaje con su asignación y sus costos en una sola transacción).
@@ -98,7 +98,7 @@ Llegan como string en la query. Se aceptan solo dígitos (`"10"` sí; `"10.5"`, 
 | `contenedor` | string requerido, 1–30 | "El contenedor es requerido" · "El contenedor no puede exceder 30 caracteres" |
 | `cliente` | string requerido, 1–150 | "El cliente es requerido" · "El cliente no puede exceder 150 caracteres" |
 | `fecha_inicio` | string `YYYY-MM-DD` y fecha real del calendario | "La fecha de inicio es requerida" · "La fecha de inicio no es válida" |
-| `observaciones` | opcional; string ≤ 500; vacío tras `trim` → `null` | "Las observaciones no pueden exceder 500 caracteres" |
+| `observaciones` | opcional; string ≤ 500; vacío tras `trim` → `null` | "Las observaciones no son válidas" (no es string) · "Las observaciones no pueden exceder 500 caracteres" |
 | `id_chofer` | entero positivo (number JSON) | "El chofer es requerido" |
 | `id_vehiculo` | entero positivo (number JSON) | "El vehículo es requerido" |
 | `importe` | number > 0, ≤ 9999999999.99, máximo 2 decimales | "El importe es requerido" · "El importe no es válido" |
