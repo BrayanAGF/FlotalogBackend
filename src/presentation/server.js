@@ -1,5 +1,7 @@
 import express from "express"
 import cookieParser from "cookie-parser"
+import { AuthRoutes } from "./auth/routes.js"
+import { authMiddleware } from "./middlewares/auth.middleware.js"
 import { errorMiddleware } from "./middlewares/error.middleware.js"
 
 export class Server {
@@ -17,7 +19,10 @@ export class Server {
         this.app.use(express.json())
         this.app.use(cookieParser())
 
-        this.app.use("/api", this.#routes)
+        // Rutas públicas (dentro, /me se protege con su propio middleware)
+        this.app.use("/api/auth", AuthRoutes.routes)
+        // Rutas protegidas
+        this.app.use("/api", authMiddleware, this.#routes)
 
         // Siempre al final
         this.app.use(errorMiddleware)
