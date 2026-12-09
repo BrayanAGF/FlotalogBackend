@@ -1,23 +1,7 @@
+import { esFechaValida, faltante, leerTexto, leerTextoOpcional } from "../validaciones.js"
+
 const MONTO_MAX = 9999999999.99
-const FECHA = /^\d{4}-\d{2}-\d{2}$/
 const TIPOS_PAGO = ["efectivo", "transferencia"]
-
-const faltante = (valor) => valor === undefined || valor === null
-
-// [error] o [undefined, texto normalizado]
-const leerTexto = (valor, max, requerido, excede) => {
-    if (typeof valor !== "string" || !valor.trim()) return [requerido]
-    const texto = valor.trim()
-    if (texto.length > max) return [excede]
-    return [undefined, texto]
-}
-
-// "YYYY-MM-DD" y fecha real: new Date la interpreta como medianoche UTC y no debe desbordar (2026-02-30)
-const esFechaValida = (valor) => {
-    if (!FECHA.test(valor)) return false
-    const fecha = new Date(valor)
-    return !Number.isNaN(fecha.getTime()) && fecha.toISOString().slice(0, 10) === valor
-}
 
 const esEnteroPositivo = (valor) => Number.isSafeInteger(valor) && valor > 0
 
@@ -49,12 +33,10 @@ export class CrearViajeDto {
         if (faltante(fecha_inicio) || fecha_inicio === "") return ["La fecha de inicio es requerida"]
         if (typeof fecha_inicio !== "string" || !esFechaValida(fecha_inicio)) return ["La fecha de inicio no es válida"]
 
-        let observacionesNormalizadas = null
-        if (!faltante(observaciones)) {
-            if (typeof observaciones !== "string") return ["Las observaciones no son válidas"]
-            if (observaciones.trim().length > 500) return ["Las observaciones no pueden exceder 500 caracteres"]
-            observacionesNormalizadas = observaciones.trim() || null
-        }
+        const [errorObservaciones, observacionesNormalizadas] = leerTextoOpcional(
+            observaciones, 500, "Las observaciones no son válidas", "Las observaciones no pueden exceder 500 caracteres"
+        )
+        if (errorObservaciones) return [errorObservaciones]
 
         if (!esEnteroPositivo(id_chofer)) return ["El chofer es requerido"]
         if (!esEnteroPositivo(id_vehiculo)) return ["El vehículo es requerido"]
