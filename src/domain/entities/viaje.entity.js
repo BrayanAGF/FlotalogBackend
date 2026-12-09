@@ -1,5 +1,4 @@
-// Fechas @db.Date: llegan como Date a medianoche UTC y se devuelven como "YYYY-MM-DD"
-const aFecha = (valor) => (valor ? valor.toISOString().slice(0, 10) : null)
+import { aFecha } from "./conversiones.js"
 
 // Decimal de Prisma (y BigInt) a Number, porque res.json no los serializa como número
 const aNumero = (valor) => (valor === null || valor === undefined ? null : Number(valor))

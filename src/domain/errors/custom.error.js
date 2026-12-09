@@ -9,4 +9,5 @@ export class CustomError extends Error {
     static unauthorized(msg = "No autorizado", codigo) { return new CustomError(401, msg, codigo) }
     static forbidden(msg = "Acceso denegado", codigo) { return new CustomError(403, msg, codigo) }
     static notFound(msg = "No encontrado", codigo) { return new CustomError(404, msg, codigo) }
+    static conflict(msg = "Conflicto", codigo) { return new CustomError(409, msg, codigo) }
 }
