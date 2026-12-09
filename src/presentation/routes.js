@@ -1,9 +1,10 @@
 import { Router } from "express"
+import { ViajesRoutes } from "./viajes/routes.js"
 
 export class AppRoutes {
     static get routes() {
         const router = Router()
-        // Aquí se montan los módulos protegidos de las siguientes specs
+        router.use("/viajes", ViajesRoutes.routes)
         return router
     }
 }
