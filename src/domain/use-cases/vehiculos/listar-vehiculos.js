@@ -5,8 +5,8 @@ export class ListarVehiculos {
     }
 
     // La empresa sale siempre de la fila de usuario, nunca de la petición
-    async execute(idUsuario) {
+    async execute(idUsuario, dto) {
         const usuario = await this.authRepository.getById(idUsuario)
-        return this.vehiculosRepository.listar(usuario.id_empresa)
+        return this.vehiculosRepository.listar(usuario.id_empresa, { tipo: dto.tipo })
     }
 }

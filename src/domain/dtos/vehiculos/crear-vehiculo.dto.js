@@ -1,7 +1,7 @@
 import { esFechaValida, faltante, leerTexto, leerTextoOpcional } from "../validaciones.js"
 
 // Valores exactos, con acento y mayúsculas: la base no tiene CHECK
-const TIPOS_VEHICULO = ["Tractocamión", "Chasis Portacontenedor"]
+export const TIPOS_VEHICULO = ["Tractocamión", "Chasis Portacontenedor"]
 
 // [error] o [undefined, "YYYY-MM-DD" o null si falta]
 const leerFechaOpcional = (valor, invalida) => {

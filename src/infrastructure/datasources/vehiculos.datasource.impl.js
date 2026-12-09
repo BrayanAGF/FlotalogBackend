@@ -21,9 +21,9 @@ const SELECT = {
 const aDate = (valor) => (valor ? new Date(valor) : null)
 
 export class VehiculosDatasourceImpl extends VehiculosDatasource {
-    async listar(idEmpresa) {
+    async listar(idEmpresa, { tipo }) {
         const rows = await prisma.vehiculos.findMany({
-            where: { id_empresa: idEmpresa },
+            where: { id_empresa: idEmpresa, ...(tipo && { tipo }) },
             orderBy: { placa: "asc" },
             select: SELECT
         })

@@ -1,4 +1,4 @@
-import { CrearVehiculoDto } from "../../domain/dtos/index.js"
+import { CrearVehiculoDto, ListarVehiculosDto } from "../../domain/dtos/index.js"
 import { CrearVehiculo, ListarVehiculos } from "../../domain/use-cases/index.js"
 
 export class VehiculosController {
@@ -8,7 +8,10 @@ export class VehiculosController {
     }
 
     listar = async (req, res) => {
-        const vehiculos = await new ListarVehiculos(this.vehiculosRepository, this.authRepository).execute(req.user.id)
+        const [error, dto] = ListarVehiculosDto.create(req.query)
+        if (error) return res.status(400).json({ message: error })
+
+        const vehiculos = await new ListarVehiculos(this.vehiculosRepository, this.authRepository).execute(req.user.id, dto)
         res.json({ vehiculos })
     }
 

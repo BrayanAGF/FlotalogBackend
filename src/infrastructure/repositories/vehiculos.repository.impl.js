@@ -6,6 +6,6 @@ export class VehiculosRepositoryImpl extends VehiculosRepository {
         this.datasource = datasource
     }
 
-    listar(idEmpresa) { return this.datasource.listar(idEmpresa) }
+    listar(idEmpresa, filtros) { return this.datasource.listar(idEmpresa, filtros) }
     crear(idEmpresa, dto) { return this.datasource.crear(idEmpresa, dto) }
 }
