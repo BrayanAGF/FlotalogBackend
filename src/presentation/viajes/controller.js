@@ -1,5 +1,5 @@
-import { ListarViajesDto } from "../../domain/dtos/index.js"
-import { ListarViajes } from "../../domain/use-cases/index.js"
+import { CrearViajeDto, ListarViajesDto } from "../../domain/dtos/index.js"
+import { CrearViaje, ListarViajes } from "../../domain/use-cases/index.js"
 
 export class ViajesController {
     constructor(viajesRepository, authRepository) {
@@ -13,5 +13,13 @@ export class ViajesController {
 
         const { viajes, total } = await new ListarViajes(this.viajesRepository, this.authRepository).execute(req.user.id, dto)
         res.json({ viajes, total })
+    }
+
+    crear = async (req, res) => {
+        const [error, dto] = CrearViajeDto.create(req.body)
+        if (error) return res.status(400).json({ message: error })
+
+        const viaje = await new CrearViaje(this.viajesRepository, this.authRepository).execute(req.user.id, dto)
+        res.status(201).json({ viaje })
     }
 }

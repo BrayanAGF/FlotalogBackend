@@ -12,6 +12,7 @@ export class ViajesRoutes {
         const controller = new ViajesController(viajesRepository, authRepository)
 
         router.get("/", controller.listar)
+        router.post("/", controller.crear)
 
         return router
     }

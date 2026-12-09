@@ -1,6 +1,6 @@
 # SPEC 02 — Consulta y alta de viajes de la empresa del usuario
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-09
 > **Objetivo:** Agregar al backend `GET /api/viajes` (listado paginado de los viajes de la empresa del usuario, con chofer, vehículo y costos) y `POST /api/viajes` (alta de un viaje con su asignación y sus costos en una sola transacción).
